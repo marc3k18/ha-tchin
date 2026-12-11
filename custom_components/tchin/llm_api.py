@@ -28,7 +28,10 @@ API_PROMPT = (
     "Values come from the Tchin app in French (for example category Spiritueux, Vin, Bière; family Gin, Rhum, "
     "Vermouth; taste tags such as Aromatique et rond). Prices are in Canadian dollars. qty is the number of "
     "bottles; opened_level_pct is how full the opened bottle is; to_buy means the bottle is at or below its "
-    "restock level; to_taste means it has been open long enough to lose flavour."
+    "restock level; to_taste means it has been open long enough to lose flavour. "
+    "Say product, brand and producer names exactly as written in the result, in their original language: never "
+    "translate them, even when you answer in another language (Captain Morgan stays Captain Morgan, not Capitaine "
+    "Morgan; Grey Goose stays Grey Goose)."
 )
 
 TOOL_DESCRIPTION = (
