@@ -1,0 +1,18 @@
+get_inventory:
+  fields:
+    query:
+      example: "gin"
+      selector:
+        text:
+    in_stock_only:
+      default: true
+      selector:
+        boolean:
+    to_buy_only:
+      default: false
+      selector:
+        boolean:
+    to_taste_only:
+      default: false
+      selector:
+        boolean:

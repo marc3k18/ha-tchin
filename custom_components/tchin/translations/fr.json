@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connexion à Tchin",
+        "description": "Entre l'adresse de ton serveur Tchin et la valeur de `API_TOKEN` de son fichier d'environnement.",
+        "data": {
+          "url": "Adresse",
+          "api_token": "Jeton d'API"
+        },
+        "data_description": {
+          "url": "L'adresse où tu ouvres Tchin, par exemple https://tchin.example.com",
+          "api_token": "Le secret mis dans API_TOKEN sur le serveur Tchin (au moins 32 caractères)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveau jeton d'API Tchin",
+        "description": "{url} a refusé le jeton d'API. Entre la valeur actuelle de `API_TOKEN`.",
+        "data": {
+          "api_token": "Jeton d'API"
+        }
+      },
+      "reconfigure": {
+        "title": "Changer le serveur Tchin",
+        "data": {
+          "url": "Adresse",
+          "api_token": "Jeton d'API"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Ce n'est pas une adresse web valide.",
+      "invalid_auth": "Le jeton a été refusé.",
+      "api_disabled": "L'API d'inventaire est désactivée sur ce serveur : ajoute API_TOKEN (Tchin 1.20 ou plus récent).",
+      "rate_limited": "Trop de mauvais jetons venant de cette adresse. Réessaie dans quelques minutes.",
+      "cannot_connect": "Impossible de joindre Tchin à cette adresse."
+    },
+    "abort": {
+      "already_configured": "Ce serveur Tchin est déjà configuré.",
+      "single_instance_allowed": "Tchin est déjà configuré.",
+      "reauth_successful": "Le nouveau jeton fonctionne.",
+      "reconfigure_successful": "Tchin a été mis à jour."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bottles": { "name": "Bouteilles", "unit_of_measurement": "bouteilles" },
+      "products_in_stock": { "name": "Produits en stock", "unit_of_measurement": "produits" },
+      "value": { "name": "Valeur du bar" },
+      "value_paid": { "name": "Montant payé" },
+      "to_buy": {
+        "name": "À acheter",
+        "unit_of_measurement": "bouteilles",
+        "state_attributes": { "bottles": { "name": "Bouteilles" } }
+      },
+      "to_taste": {
+        "name": "À goûter",
+        "unit_of_measurement": "bouteilles",
+        "state_attributes": { "bottles": { "name": "Bouteilles" } }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": { "message": "Tchin a refusé le jeton d'API." },
+    "api_disabled": { "message": "L'API d'inventaire de Tchin est désactivée : ajoute API_TOKEN sur le serveur." },
+    "rate_limited": { "message": "Tchin refuse les demandes pour l'instant (trop de mauvais jetons ou limite horaire)." },
+    "cannot_connect": { "message": "Impossible de joindre Tchin : {error}" },
+    "no_data": { "message": "L'inventaire de Tchin n'est pas encore disponible." },
+    "not_loaded": { "message": "Tchin n'est pas configuré ou pas chargé." }
+  },
+  "services": {
+    "get_inventory": {
+      "name": "Lire l'inventaire",
+      "description": "Donne le résumé du bar et les bouteilles qui correspondent aux filtres, avec tous leurs détails.",
+      "fields": {
+        "query": {
+          "name": "Recherche",
+          "description": "Mots qui doivent tous se trouver (accents ignorés) dans le nom, la catégorie, la famille, le type, la pastille, le pays, la région, le producteur, les arômes ou les notes."
+        },
+        "in_stock_only": {
+          "name": "En stock seulement",
+          "description": "Laisse de côté les bouteilles finies."
+        },
+        "to_buy_only": {
+          "name": "À acheter seulement",
+          "description": "Seulement les bouteilles rendues à leur seuil de rachat."
+        },
+        "to_taste_only": {
+          "name": "À goûter seulement",
+          "description": "Seulement les bouteilles ouvertes à boire bientôt."
+        }
+      }
+    }
+  }
+}

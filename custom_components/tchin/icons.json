@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "bottles": { "default": "mdi:bottle-wine" },
+      "products_in_stock": { "default": "mdi:glass-cocktail" },
+      "value": { "default": "mdi:cash" },
+      "value_paid": { "default": "mdi:receipt-text" },
+      "to_buy": { "default": "mdi:cart" },
+      "to_taste": { "default": "mdi:timer-sand" }
+    }
+  },
+  "services": {
+    "get_inventory": { "service": "mdi:magnify" }
+  }
+}

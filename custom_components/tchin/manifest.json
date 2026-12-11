@@ -1,0 +1,15 @@
+{
+  "domain": "tchin",
+  "name": "Tchin",
+  "codeowners": [
+    "@marc3k18"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/marc3k18/ha-tchin",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/marc3k18/ha-tchin/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "2026.12.0"
+}

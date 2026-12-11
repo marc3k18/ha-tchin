@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Tchin",
+        "description": "Enter the address of your Tchin server and the value of `API_TOKEN` from its environment file.",
+        "data": {
+          "url": "URL",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "url": "Address you open Tchin with, for example https://tchin.example.com",
+          "api_token": "Secret set in API_TOKEN on the Tchin server (at least 32 characters)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New Tchin API token",
+        "description": "{url} refused the API token. Enter the current value of `API_TOKEN`.",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the Tchin server",
+        "data": {
+          "url": "URL",
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "This is not a valid web address.",
+      "invalid_auth": "The token was refused.",
+      "api_disabled": "The inventory API is off on this server: set API_TOKEN (Tchin 1.20 or later).",
+      "rate_limited": "Too many wrong tokens from this address. Try again in a few minutes.",
+      "cannot_connect": "Cannot reach Tchin at this address."
+    },
+    "abort": {
+      "already_configured": "This Tchin server is already configured.",
+      "single_instance_allowed": "Tchin is already configured.",
+      "reauth_successful": "The new token works.",
+      "reconfigure_successful": "Tchin was updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bottles": { "name": "Bottles", "unit_of_measurement": "bottles" },
+      "products_in_stock": { "name": "Products in stock", "unit_of_measurement": "products" },
+      "value": { "name": "Bar value" },
+      "value_paid": { "name": "Amount paid" },
+      "to_buy": {
+        "name": "To buy",
+        "unit_of_measurement": "bottles",
+        "state_attributes": { "bottles": { "name": "Bottles" } }
+      },
+      "to_taste": {
+        "name": "To taste",
+        "unit_of_measurement": "bottles",
+        "state_attributes": { "bottles": { "name": "Bottles" } }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": { "message": "Tchin refused the API token." },
+    "api_disabled": { "message": "The Tchin inventory API is off: set API_TOKEN on the server." },
+    "rate_limited": { "message": "Tchin refuses requests for now (too many wrong tokens or hourly limit)." },
+    "cannot_connect": { "message": "Cannot reach Tchin: {error}" },
+    "no_data": { "message": "The Tchin inventory is not available yet." },
+    "not_loaded": { "message": "Tchin is not set up or not loaded." }
+  },
+  "services": {
+    "get_inventory": {
+      "name": "Get inventory",
+      "description": "Returns the summary of the bar and the bottles that match the filters, with every detail.",
+      "fields": {
+        "query": {
+          "name": "Search",
+          "description": "Words that must all appear (accents ignored) in the name, category, family, type, taste tag, country, region, producer, aromas or notes."
+        },
+        "in_stock_only": {
+          "name": "In stock only",
+          "description": "Leave out finished bottles."
+        },
+        "to_buy_only": {
+          "name": "To buy only",
+          "description": "Only bottles at or below their restock level."
+        },
+        "to_taste_only": {
+          "name": "To taste only",
+          "description": "Only opened bottles to drink soon."
+        }
+      }
+    }
+  }
+}
