@@ -8,7 +8,7 @@ from typing import Any
 import aiohttp
 from yarl import URL
 
-from .const import API_PATH, REQUEST_TIMEOUT
+from .const import API_PATH, REQUEST_TIMEOUT, USER_AGENT
 
 
 class TchinError(Exception):
@@ -57,7 +57,12 @@ class TchinClient:
             async with asyncio.timeout(REQUEST_TIMEOUT):
                 response = await self._session.get(
                     self._url,
-                    headers={"Authorization": f"Bearer {self._token}", "Accept": "application/json"},
+                    headers={
+                        "Authorization": f"Bearer {self._token}",
+                        "Accept": "application/json",
+                        # Firewalls in front of Tchin often block "python" user agents.
+                        "User-Agent": USER_AGENT,
+                    },
                     allow_redirects=False,
                 )
                 status = response.status

@@ -1,5 +1,8 @@
 """Tests for the API client."""
 
+import json
+from pathlib import Path
+
 import aiohttp
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -14,6 +17,7 @@ from custom_components.tchin.api import (
     TchinRateLimitError,
     normalize_url,
 )
+from custom_components.tchin.const import VERSION
 
 from .conftest import API_URL, INVENTORY, TOKEN, URL
 
@@ -47,6 +51,7 @@ async def test_get_inventory_sends_token(hass: HomeAssistant, aioclient_mock: Ai
     client = TchinClient(async_get_clientsession(hass), URL + "/", TOKEN)
     assert await client.async_get_inventory() == INVENTORY
     assert aioclient_mock.mock_calls[0][3]["Authorization"] == f"Bearer {TOKEN}"
+    assert "python" not in aioclient_mock.mock_calls[0][3]["User-Agent"].lower()
 
 
 @pytest.mark.parametrize(
@@ -72,3 +77,9 @@ async def test_get_inventory_errors(
     client = TchinClient(async_get_clientsession(hass), URL, TOKEN)
     with pytest.raises(error):
         await client.async_get_inventory()
+
+
+def test_user_agent_version_matches_manifest() -> None:
+    """The user agent carries the manifest version."""
+    manifest = json.loads((Path(__file__).parent.parent / "custom_components/tchin/manifest.json").read_text())
+    assert manifest["version"] == VERSION

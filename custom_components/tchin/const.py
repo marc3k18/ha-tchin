@@ -22,3 +22,6 @@ ATTR_QUERY: Final = "query"
 ATTR_IN_STOCK_ONLY: Final = "in_stock_only"
 ATTR_TO_BUY_ONLY: Final = "to_buy_only"
 ATTR_TO_TASTE_ONLY: Final = "to_taste_only"
+
+VERSION = "2026.12.0"
+USER_AGENT = f"HomeAssistant-Tchin/{VERSION} (+https://github.com/marc3k18/ha-tchin)"
