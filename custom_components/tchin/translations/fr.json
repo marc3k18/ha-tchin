@@ -9,7 +9,7 @@
           "api_token": "Jeton d'API"
         },
         "data_description": {
-          "url": "L'adresse où tu ouvres Tchin, par exemple https://tchin.example.com",
+          "url": "L'adresse où tu ouvres Tchin dans ton navigateur, qui commence par https",
           "api_token": "Le secret mis dans API_TOKEN sur le serveur Tchin (au moins 32 caractères)"
         }
       },

@@ -9,7 +9,7 @@
           "api_token": "API token"
         },
         "data_description": {
-          "url": "Address you open Tchin with, for example https://tchin.example.com",
+          "url": "Address you open Tchin with in your browser, starting with https",
           "api_token": "Secret set in API_TOKEN on the Tchin server (at least 32 characters)"
         }
       },
