@@ -53,3 +53,17 @@ def test_limit() -> None:
 def test_empty_inventory() -> None:
     """An empty answer gives no bottles."""
     assert search({})["bottles"] == []
+
+
+def test_query_matches_word_starts() -> None:
+    """A query word must start a word: "gin" is not found inside "Original"."""
+    inventory = {
+        "bottles": [
+            {"id": 1, "name": "Gordon's", "family": "Gin", "qty": 1},
+            {"id": 2, "name": "Disaronno Originale", "family": "Liqueur", "qty": 1},
+            {"id": 3, "name": "Château Margaux", "family": "Vin rouge", "qty": 1},
+        ]
+    }
+    assert [b["id"] for b in search(inventory, "gin")["bottles"]] == [1]
+    assert [b["id"] for b in search(inventory, "chat marg")["bottles"]] == [3]
+    assert [b["id"] for b in search(inventory, "rouge")["bottles"]] == [3]

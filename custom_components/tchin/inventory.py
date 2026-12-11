@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 import unicodedata
 
@@ -31,6 +32,11 @@ def _fold(text: str) -> str:
     return "".join(c for c in decomposed if not unicodedata.combining(c))
 
 
+def _words(text: str) -> list[str]:
+    """Split folded text into words: "Dry gin aromatisé" -> ["dry", "gin", "aromatise"]."""
+    return re.findall(r"\w+", _fold(text))
+
+
 def search(
     inventory: dict[str, Any],
     query: str | None = None,
@@ -41,7 +47,7 @@ def search(
     limit: int = MAX_RESULTS,
 ) -> dict[str, Any]:
     """Return the summary and the bottles matching every word of the query and the filters."""
-    words = _fold(query).split() if query else []
+    words = _words(query) if query else []
     matches = []
     for bottle in inventory.get("bottles", []):
         if in_stock_only and int(bottle.get("qty", 0)) <= 0:
@@ -51,8 +57,9 @@ def search(
         if to_taste_only and not bottle.get("to_taste"):
             continue
         if words:
-            text = _fold(" ".join(str(bottle[f]) for f in SEARCH_FIELDS if bottle.get(f) is not None))
-            if not all(w in text for w in words):
+            # Each query word must start a word of the bottle: "gin" finds "Dry gin", not "Original".
+            text = _words(" ".join(str(bottle[f]) for f in SEARCH_FIELDS if bottle.get(f) is not None))
+            if not all(any(t.startswith(w) for t in text) for w in words):
                 continue
         matches.append(bottle)
 
