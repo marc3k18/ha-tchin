@@ -1,3 +1,6 @@
-pytest-homeassistant-custom-component
-pytest-cov
-ruff
+# The test package targets one exact Home Assistant version: change its version and the one in the constraints URL
+# together. Without the constraints, pip picks newer Bluetooth libraries that break the test suite.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.10.4/homeassistant/package_constraints.txt
+pytest-homeassistant-custom-component==0.13.375
+pytest-cov==7.1.0
+ruff==0.17.8
